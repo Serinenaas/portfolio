@@ -42,9 +42,9 @@ Everything lives in the **DATA** block at the top of `src/App.jsx`:
 |---|---|
 | Hero job titles | `ROLES` |
 | Social links + emails | `LINKS` |
-| Projects (GitHub + demo links) | `PROJECTS` — set `demo: "https://..."` for a working Live Demo button; `demo: null` shows a dimmed "Demo · Soon" button |
+| Projects (set `featured: true` for the top 4; `summary` = card text; `overview`, `steps`, `tags` = pop-up) | `PROJECTS` — set `demo: "https://..."` for a working Live Demo button; `demo: null` shows a dimmed "Demo · Soon" button |
 | Experiences / internships | `EXPERIENCES` |
-| Hackathons + photos | `HACKATHONS` |
+| Hackathons + photos (`win: true` counts in "Competitions Won") | `HACKATHONS` |
 | Skills | `SKILLS` |
 
 ### Adding hackathon photos

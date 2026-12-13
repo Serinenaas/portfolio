@@ -30,65 +30,124 @@ const LINKS = {
 };
 
 // demo: null shows a dimmed "Demo · Soon" button. Replace github links with each repo's URL.
+// featured: true → shown large at the top. `summary` is the short card text;
+// `overview`, `steps` and `tags` appear in the pop-up when a card is clicked.
+// demo: "https://..." shows a Live Demo button; null hides it in the pop-up.
 const PROJECTS = [
   {
-    title: "AI Log Analyzer",
-    type: "AI · NLP",
-    glyph: "LOG",
-    description:
-      "An AI-powered system that ingests application and server logs, detects anomalies and error patterns, and summarizes root causes in plain language so teams can debug faster.",
-    tags: ["Python", "NLP", "LLMs", "Anomaly Detection"],
-    github: LINKS.github,
-    demo: null,
-  },
-  {
-    title: "MediGo",
-    type: "Mobile App",
-    glyph: "Rx",
-    description:
-      "A mobile app for medicine reminders and medicine search: schedule doses, get notified on time, and look up medicines and their details in one place.",
-    tags: ["Flutter", "Dart", "Supabase", "Notifications"],
-    github: LINKS.github,
-    demo: null,
-  },
-  {
+    featured: true,
     title: "Let's Invest",
-    type: "Multi-Agent System",
+    subtitle: "Multi-Agent AI Incubation System",
+    type: "Multi-Agent AI",
     glyph: "MAS",
-    description:
-      "A multi-agent platform for startup incubators: specialized LLM agents collaborate to evaluate startups, analyze markets and support investment decisions.",
-    tags: ["Multi-Agent", "LLMs", "TypeScript", "RAG"],
+    summary:
+      "Specialized AI agents work together to analyze startup applications and help incubators make better decisions.",
+    overview:
+      "An AI-powered multi-agent platform that supports startup incubators by automating the analysis of startup applications and project documentation, then giving intelligent recommendations to guide their decisions.",
+    steps: [
+      "A startup submits its application and project documents.",
+      "Specialized AI agents each analyze a different side of the project.",
+      "RAG retrieves the relevant information from the submitted documents.",
+      "The agents combine their findings into recommendations for the incubator.",
+    ],
+    tags: ["Python", "Multi-Agent Systems", "LLMs", "RAG", "NLP", "Document Processing"],
     github: "https://github.com/Serinenaas/let-s-invest",
     demo: null,
   },
   {
-    title: "AI-Powered Automated Newsroom",
-    type: "AI · Automation",
-    glyph: "NEWS",
-    description:
-      "An automated newsroom pipeline that collects sources, generates and summarizes articles with LLMs, and publishes them through automated workflows.",
-    tags: ["LLMs", "n8n", "Automation", "NLP"],
+    featured: true,
+    title: "Multilingual Plagiarism Detection",
+    subtitle: "AI-Powered Semantic Similarity",
+    type: "NLP · AR / EN / FR",
+    glyph: "SIM",
+    summary:
+      "Detects plagiarism by meaning, not exact words, across Arabic, English and French documents.",
+    overview:
+      "An NLP system that detects semantic similarity and potential plagiarism between documents in Arabic, English and French. Unlike tools that rely on exact text matching, it finds similarity in meaning, even across languages, and compares documents in domains such as medicine, AI and economics.",
+    steps: [
+      "Documents are uploaded in Arabic, English or French.",
+      "Each text is turned into multilingual embeddings with a fine-tuned LaBSE model.",
+      "Semantic and lexical similarity scores compare the documents, across languages too.",
+      "Similar documents are clustered and flagged as potential plagiarism.",
+    ],
+    tags: ["Python", "NLP", "LaBSE", "Multilingual Embeddings", "Fine-Tuning", "Cosine Similarity", "Lexical Similarity", "Clustering", "Machine Learning", "Supabase"],
     github: LINKS.github,
     demo: null,
   },
   {
-    title: "AI Plagiarism Detection",
-    type: "AI · NLP",
-    glyph: "SIM",
-    description:
-      "A plagiarism detection system that uses semantic embeddings and text-similarity models to catch paraphrased content, not just copy-paste.",
-    tags: ["NLP", "Embeddings", "Python", "Deep Learning"],
+    featured: true,
+    title: "AI Log Analyzer",
+    subtitle: "Intelligent Security Monitoring",
+    type: "AI · Cybersecurity",
+    glyph: "LOG",
+    summary:
+      "Collects security events, filters the noise, and uses AI to turn logs into clear security reports and alerts.",
+    overview:
+      "An intelligent security monitoring system that combines cybersecurity tools with AI and workflow automation. It turns raw security events into understandable reports, with a focus on auditing AI-related logs, and delivers insights through a dashboard and automated Telegram notifications.",
+    steps: [
+      "Wazuh collects security events from monitored systems.",
+      "Logs are normalized and filtered, then indexed in the ELK Stack / OpenSearch.",
+      "n8n workflows send relevant events to an LLM for analysis.",
+      "The AI writes a clear security report, shown on a dashboard and sent to Telegram.",
+    ],
+    tags: ["Wazuh", "n8n", "ELK Stack", "OpenSearch", "Python", "LLMs", "Telegram"],
+    github: LINKS.github,
+    demo: null,
+  },
+  {
+    featured: true,
+    title: "AI-Powered Automated Newsroom",
+    subtitle: "Multilingual News Clustering",
+    type: "NLP · AR / EN / FR",
+    glyph: "NEWS",
+    summary:
+      "Groups news articles about the same event from different sources, whether they're in Arabic, French or English.",
+    overview:
+      "A multilingual news platform that automatically organizes related articles from different sources and languages. Using semantic similarity, it identifies articles about the same event and groups them, so readers discover related coverage whatever language it was written in.",
+    steps: [
+      "Articles are collected from multiple news sources.",
+      "Each article is turned into a multilingual LaBSE embedding.",
+      "Cosine similarity finds articles that discuss the same event.",
+      "Matching articles are clustered into one story across languages.",
+    ],
+    tags: ["Python", "NLP", "LaBSE", "Multilingual Embeddings", "Semantic Similarity", "Cosine Similarity", "Clustering", "Supabase"],
     github: LINKS.github,
     demo: null,
   },
   {
     title: "Tokenized Reward & Credential System",
+    subtitle: "Blockchain Student Rewards",
     type: "Blockchain · Full-Stack",
     glyph: "TKN",
-    description:
-      "A university platform that rewards students with on-chain points and badges for hackathons, workshops and events, issues credentials verifiable by QR code, and lets students redeem points in a rewards store. Admin, organizer and student dashboards.",
+    summary:
+      "Rewards students with on-chain points and badges for events, with QR-verifiable credentials and a rewards store.",
+    overview:
+      "A university platform that rewards students for taking part in hackathons, workshops and events. Students earn on-chain points and badges, receive credentials anyone can verify with a QR code, and redeem points in a rewards store.",
+    steps: [
+      "Organizers award points and badges for event participation.",
+      "Points and credential hashes are recorded by a Solidity smart contract.",
+      "Anyone can verify a credential through its QR code.",
+      "Students redeem points in the rewards store from their dashboard.",
+    ],
     tags: ["Solidity", "Hardhat", "Ethers.js", "Node.js", "PostgreSQL", "React"],
     github: "https://github.com/Serinenaas/Tokenized-Reward-credential-system",
+    demo: null,
+  },
+  {
+    title: "MediGo",
+    subtitle: "Medicine Reminder App",
+    type: "Mobile App",
+    glyph: "Rx",
+    summary: "A mobile app for medicine reminders and medicine search, all in one place.",
+    overview:
+      "A mobile app that helps people take their medicine on time and find information about it: schedule doses, get reminders, and search medicines and their details.",
+    steps: [
+      "Users add their medicines and dose schedule.",
+      "The app sends a reminder when each dose is due.",
+      "Users can search any medicine and view its details.",
+    ],
+    tags: ["Flutter", "Dart", "Supabase", "Notifications"],
+    github: LINKS.github,
     demo: null,
   },
 ];
@@ -146,6 +205,7 @@ const HACKATHONS = [
     name: "Datascience Club × Energical",
     result: "2nd Place",
     highlight: true,
+    win: true,
     kind: "Datathon",
     photos: [{ src: "/hackathons/datascience-club.jpg", pos: "68% 30%" }],
     about:
@@ -158,6 +218,15 @@ const HACKATHONS = [
       "Time series forecasting models to predict future product sales.",
     ],
     tags: ["Data Analysis", "Dashboard", "Time Series", "Forecasting", "Python"],
+  },
+  {
+    name: "Eunoia",
+    result: "Winner",
+    highlight: true,
+    win: true,
+    kind: "Ideathon",
+    photos: [],
+    about: "An ideathon where teams competed with innovative ideas. Our team won the competition.",
   },
   {
     name: "DjazAI Hackathon",
@@ -431,12 +500,11 @@ function SectionHead({ label, title, accent }) {
 }
 
 /* --------------------- HACKATHON MODAL --------------------- */
-function HackModal({ h, onClose }) {
+// Locks page scroll, focuses the close button, closes on Esc, restores focus.
+function useModal(onClose) {
   const closeRef = useRef(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
-  const photo = h.photos[0] && (typeof h.photos[0] === "string" ? { src: h.photos[0] } : h.photos[0]);
-
   useEffect(() => {
     const prevFocus = document.activeElement;
     const prevOverflow = document.body.style.overflow;
@@ -450,11 +518,119 @@ function HackModal({ h, onClose }) {
       prevFocus?.focus?.();
     };
   }, []);
+  return closeRef;
+}
+
+function clickable(open) {
+  return {
+    role: "button",
+    tabIndex: 0,
+    "aria-haspopup": "dialog",
+    onClick: open,
+    onKeyDown: (e) => {
+      if (e.target !== e.currentTarget) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open();
+      }
+    },
+  };
+}
+
+/* ---------------------- PROJECT CARD ---------------------- */
+function ProjectCard({ p, i, featured, onOpen }) {
+  const shown = p.tags.slice(0, featured ? 5 : 4);
+  const extra = p.tags.length - shown.length;
+  const stop = (e) => e.stopPropagation();
+  return (
+    <article className={`project-card reveal ${featured ? "is-featured" : ""}`} style={{ transitionDelay: `${i * 60}ms` }}
+      aria-label={`${p.title}: view details`} {...clickable(onOpen)}>
+      <div className="project-visual">
+        <span className="project-glyph">{p.glyph}</span>
+        <span className="project-type">{p.type}</span>
+        {featured && <span className="project-star">Featured</span>}
+      </div>
+      <div className="project-body">
+        <h3 className="project-title">{p.title}</h3>
+        {p.subtitle && <p className="project-sub">{p.subtitle}</p>}
+        <p className="project-desc">{p.summary}</p>
+        <div className="tags">
+          {shown.map((t) => <span key={t} className="tag">{t}</span>)}
+          {extra > 0 && <span className="tag tag-more">+{extra}</span>}
+        </div>
+        <div className="project-links">
+          <a href={p.github} target="_blank" rel="noreferrer" className="proj-link" onClick={stop}>
+            {Icon.github} Source
+          </a>
+          {p.demo ? (
+            <a href={p.demo} target="_blank" rel="noreferrer" className="proj-link demo-link" onClick={stop}>
+              {Icon.arrow} Live Demo
+            </a>
+          ) : (
+            <span className="proj-link demo-link is-soon" aria-disabled="true" title="Demo coming soon">
+              {Icon.arrow} Demo · Soon
+            </span>
+          )}
+          <span className="card-more">Details {Icon.arrow}</span>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+/* ---------------------- PROJECT MODAL ---------------------- */
+function ProjectModal({ p, onClose }) {
+  const closeRef = useModal(onClose);
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal modal-project" role="dialog" aria-modal="true" aria-labelledby="proj-modal-title"
+        onClick={(e) => e.stopPropagation()}>
+        <button ref={closeRef} className="modal-close" onClick={onClose} aria-label="Close">×</button>
+        <div className="pm-banner">
+          <span className="project-glyph">{p.glyph}</span>
+          <span className="project-type">{p.type}</span>
+        </div>
+        <div className="modal-body">
+          {p.subtitle && <p className="pm-subtitle">{p.subtitle}</p>}
+          <h3 id="proj-modal-title" className="modal-title">{p.title}</h3>
+          <p className="modal-about">{p.overview}</p>
+          {p.steps?.length > 0 && (
+            <div className="modal-block">
+              <h4>How It Works</h4>
+              <ol className="pm-steps">
+                {p.steps.map((s, i) => (
+                  <li key={s}><span>{i + 1}</span>{s}</li>
+                ))}
+              </ol>
+            </div>
+          )}
+          <h4 className="pm-label">Technologies</h4>
+          <div className="tags pm-tags">
+            {p.tags.map((t) => <span key={t} className="tag">{t}</span>)}
+          </div>
+          <div className="project-links">
+            {p.github && (
+              <a href={p.github} target="_blank" rel="noreferrer" className="proj-link">{Icon.github} GitHub</a>
+            )}
+            {p.demo && (
+              <a href={p.demo} target="_blank" rel="noreferrer" className="proj-link demo-link">{Icon.arrow} Live Demo</a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* --------------------- HACKATHON MODAL --------------------- */
+function HackModal({ h, onClose }) {
+  const closeRef = useModal(onClose);
+  const photo = h.photos[0] && (typeof h.photos[0] === "string" ? { src: h.photos[0] } : h.photos[0]);
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div
-        className={`modal ${h.highlight ? "is-winner" : ""}`}
+        className={`modal ${h.highlight ? "is-winner" : ""} ${photo ? "" : "no-photo"}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="hack-modal-title"
@@ -552,6 +728,7 @@ export default function App() {
   useReveal();
   const [form, setForm] = useState({ name: "", email: "", msg: "" });
   const [openHack, setOpenHack] = useState(null);
+  const [openProject, setOpenProject] = useState(null);
 
   const send = (e) => {
     e.preventDefault();
@@ -637,8 +814,8 @@ export default function App() {
               {[
                 { num: "4th", label: "Year AI @ ENSIA" },
                 { num: "2", label: "Internships" },
-                { num: "4", label: "Hackathons" },
-                { num: "🥈", label: "2nd Place Winner" },
+                { num: String(HACKATHONS.length), label: "Hackathons & Competitions" },
+                { num: String(HACKATHONS.filter((h) => h.win).length), label: "Competitions Won" },
               ].map((s) => (
                 <div key={s.label} className="stat-box">
                   <div className="stat-num">{s.num}</div>
@@ -652,37 +829,15 @@ export default function App() {
         {/* ======================= PROJECTS ======================= */}
         <section id="projects" className="section">
           <SectionHead label="Projects" title="Things I've" accent="Built" />
+          <div className="projects-grid is-featured">
+            {PROJECTS.filter((p) => p.featured).map((p, i) => (
+              <ProjectCard key={p.title} p={p} i={i} featured onOpen={() => setOpenProject(p)} />
+            ))}
+          </div>
+          <h3 className="more-title reveal">More Projects</h3>
           <div className="projects-grid">
-            {PROJECTS.map((p, idx) => (
-              <article key={p.title} className="project-card reveal" style={{ transitionDelay: `${idx * 60}ms` }}>
-                <div className="project-visual">
-                  <span className="project-glyph">{p.glyph}</span>
-                  <span className="project-type">{p.type}</span>
-                </div>
-                <div className="project-body">
-                  <h3 className="project-title">{p.title}</h3>
-                  <p className="project-desc">{p.description}</p>
-                  <div className="tags">
-                    {p.tags.map((t) => (
-                      <span key={t} className="tag">{t}</span>
-                    ))}
-                  </div>
-                  <div className="project-links">
-                    <a href={p.github} target="_blank" rel="noreferrer" className="proj-link">
-                      {Icon.github} Source
-                    </a>
-                    {p.demo ? (
-                      <a href={p.demo} target="_blank" rel="noreferrer" className="proj-link demo-link">
-                        {Icon.arrow} Live Demo
-                      </a>
-                    ) : (
-                      <span className="proj-link demo-link is-soon" aria-disabled="true" title="Demo coming soon">
-                        {Icon.arrow} Demo · Soon
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </article>
+            {PROJECTS.filter((p) => !p.featured).map((p, i) => (
+              <ProjectCard key={p.title} p={p} i={i} onOpen={() => setOpenProject(p)} />
             ))}
           </div>
         </section>
@@ -708,6 +863,14 @@ export default function App() {
         {/* ======================= HACKATHONS ======================= */}
         <section id="hackathons" className="section">
           <SectionHead label="Hackathons" title="Hackathons &" accent="Competitions" />
+          <div className="hack-summary reveal">
+            <div><strong>{HACKATHONS.length}</strong><span>Hackathons & competitions</span></div>
+            <div className="is-gold">
+              <strong>{HACKATHONS.filter((h) => h.win).length}</strong>
+              <span>Won · {HACKATHONS.filter((h) => h.win).map((h) => h.kind).join(" & ")}</span>
+            </div>
+            <div><strong>{HACKATHONS.filter((h) => !h.win).length}</strong><span>More competitions</span></div>
+          </div>
           <div className="hack-grid">
             {HACKATHONS.map((h) => (
               <article
@@ -811,6 +974,7 @@ export default function App() {
       </main>
 
       {openHack && <HackModal h={openHack} onClose={() => setOpenHack(null)} />}
+      {openProject && <ProjectModal p={openProject} onClose={() => setOpenProject(null)} />}
 
       <footer className="footer">
         <p>Designed & built by <span>Serine Naas</span> · © {new Date().getFullYear()}</p>

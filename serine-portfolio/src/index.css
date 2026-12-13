@@ -357,6 +357,69 @@ main, .footer { position: relative; z-index: 1; }
   .modal-body { padding: 1.3rem 1.25rem 1.5rem; }
 }
 
+
+/* ---------- Featured projects + project modal ---------- */
+.project-card { cursor: pointer; }
+.project-card:focus-visible { outline: 2px solid var(--lp); outline-offset: 3px; }
+.projects-grid.is-featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.project-card.is-featured .project-visual { height: 170px; }
+.project-card.is-featured .project-title { font-size: 1.2rem; }
+.project-star {
+  position: absolute; top: 12px; right: 12px; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: #ffd36e; padding: 0.22rem 0.55rem; border: 1px solid rgba(255, 210, 110, 0.5); background: rgba(40, 20, 0, 0.45);
+}
+.project-sub { font-family: var(--font-mono); font-size: 0.74rem; color: var(--np2); margin: -0.4rem 0 0.7rem; }
+.tag-more { color: #fff; background: rgba(155, 0, 255, 0.35); }
+.project-links { flex-wrap: wrap; align-items: center; }
+.card-more {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-mono); font-size: 0.68rem;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--lp); opacity: 0.75; transition: opacity 0.3s, gap 0.3s;
+}
+.project-card:hover .card-more, .project-card:focus-visible .card-more { opacity: 1; gap: 0.65rem; }
+.more-title { font-family: var(--font-display); font-size: 1.05rem; letter-spacing: 0.05em; color: var(--lp); margin: 3rem 0 1.2rem; }
+
+.modal.no-photo, .modal-project { grid-template-columns: 1fr; }
+.modal-project { width: min(760px, 100%); grid-template-rows: auto minmax(0, 1fr); }
+.pm-banner {
+  position: relative; height: 150px; display: grid; place-items: center; overflow: hidden;
+  background:
+    repeating-linear-gradient(0deg, rgba(180, 80, 255, 0.08) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(180, 80, 255, 0.08) 0 1px, transparent 1px 22px),
+    radial-gradient(circle at 70% 30%, rgba(155, 0, 255, 0.55), transparent 60%),
+    linear-gradient(135deg, #1a0038, #0b0118);
+  border-bottom: 1px solid var(--glass-border);
+}
+.pm-banner .project-glyph { font-size: 3.4rem; animation: glyphPulse 3s ease-in-out infinite; }
+.pm-subtitle { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--np2); margin-bottom: 0.3rem; }
+.pm-steps { list-style: none; counter-reset: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.pm-steps li { display: flex; gap: 0.8rem; align-items: flex-start; padding-left: 0 !important; }
+.pm-steps li::before { display: none; }
+.pm-steps li span {
+  flex: none; width: 24px; height: 24px; display: grid; place-items: center; margin-top: 1px; border-radius: 50%;
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: #fff; background: var(--np); box-shadow: 0 0 10px rgba(155, 0, 255, 0.6);
+}
+.pm-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--np2); margin: 0.4rem 0 0.7rem; }
+.modal .pm-tags { margin-top: 0; }
+.pm-tags .tag { font-size: 0.72rem; padding: 0.3rem 0.7rem; transition: all 0.25s; }
+.pm-tags .tag:hover { color: #fff; border-color: var(--lp); box-shadow: 0 0 12px rgba(155, 0, 255, 0.45); transform: translateY(-2px); }
+@keyframes glyphPulse { 50% { text-shadow: 0 0 40px rgba(200, 100, 255, 0.95); } }
+
+/* ---------- Hackathon summary ---------- */
+.hack-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.hack-summary > div { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.3rem; background: var(--glass); border: 1px solid var(--glass-border); }
+.hack-summary strong { font-family: var(--font-display); font-size: 2.2rem; line-height: 1; color: var(--np2); text-shadow: 0 0 20px rgba(155, 0, 255, 0.5); }
+.hack-summary span { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); letter-spacing: 0.04em; }
+.hack-summary .is-gold { border-color: rgba(255, 210, 110, 0.5); }
+.hack-summary .is-gold strong { color: #ffd36e; text-shadow: 0 0 18px rgba(255, 200, 80, 0.5); }
+@media (max-width: 900px) { .projects-grid.is-featured { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .modal-project { grid-template-rows: 110px minmax(0, 1fr); }
+  .pm-banner { height: 110px; }
+  .pm-banner .project-glyph { font-size: 2.4rem; }
+  .modal.no-photo { grid-template-rows: minmax(0, 1fr); }
+  .hack-summary { grid-template-columns: 1fr; gap: 0.6rem; }
+}
+
 /* ---------- Keyframes ---------- */
 @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -389,3 +452,21 @@ main, .footer { position: relative; z-index: 1; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- Layout fixes: 2-col projects, winners row + participants row ---------- */
+.projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hack-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.hack-grid > .hack-card { grid-column: span 2; }
+.hack-grid > .hack-card.is-winner { grid-column: span 3; }
+.hack-grid > .hack-card.is-winner .hack-gallery { height: 320px; }
+@media (max-width: 900px) {
+  .projects-grid { grid-template-columns: 1fr; }
+  .hack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hack-grid > .hack-card, .hack-grid > .hack-card.is-winner { grid-column: span 1; }
+  .hack-grid > .hack-card:last-child:nth-child(odd) { grid-column: span 2; }
+}
+@media (max-width: 600px) {
+  .hack-grid { grid-template-columns: 1fr; }
+  .hack-grid > .hack-card:last-child:nth-child(odd) { grid-column: span 1; }
+}
+@media (max-width: 760px) { .pm-banner .project-type { display: none; } }
